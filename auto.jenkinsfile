@@ -6,16 +6,19 @@ stages {
         matrix {
             axes {
                 axis {
-                    name 'Python_Script'
+                    name 'SCRIPTS'
                     values 'CalA.py', 'CalB.py', 'CalC.py', 'CalD.py'
                 }
             }
-            stage ('Testing our python calculator A +') {
-                steps {
-                    powershell 'python ${Python_Script}'
-                    echo ("Running...")
+            stages {
+                stage ("Buidling Matrix") {
+                    steps {
+                        powershell 'python ${SCRIPTS}'
+                        echo ("Running...")
+                    }
                 }
             }
+
         }
     }
 }
