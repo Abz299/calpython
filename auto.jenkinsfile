@@ -13,7 +13,7 @@ stages {
             stages {
                 stage ("Buidling Matrix") {
                     steps {
-                        powershell 'python ${SCRIPTS}'
+                        powershell "python ${SCRIPTS}"
                         echo ("Running...")
                     }
                 }
