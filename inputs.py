@@ -1,3 +1,5 @@
+import sys
+
 # Our Inputs
 Number_one = float(sys.argv[1])
 Number_two = float(sys.argv[2])
