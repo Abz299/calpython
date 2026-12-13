@@ -1,26 +1,24 @@
+
 pipeline {
     agent any
 
-stages {
-    stage ('Building Matrix') {
-        matrix {
-            axes {
-                axis {
-                    name 'SCRIPTS'
-                    values 'CalA.py', 'CalB.py', 'CalC.py', 'CalD.py'
-                }
-            }
-            stages {
-                stage ("Buidling Matrix") {
-                    steps {
-                        powershell "python ${SCRIPTS}"
-                        echo ("Running...")
-                    }
-                }
-            }
+    parameters {
+        string(name: 'NUMBER_ONE', defaultValue: '10', description: 'Enter first number')
+        string(name: 'NUMBER_TWO', defaultValue: '5', description: 'Enter second number')
+        choice(name: 'OPERATION', choices: ['+', '-', '*', '/'], description: 'Select operation')
+    }
 
+    stages {
+        stage('Build') {
+            steps {
+                echo "First Number: ${params.NUMBER_ONE}"
+                echo "Second Number: ${params.NUMBER_TWO}"
+                echo "Operation: ${params.OPERATION}"
+
+                sh """
+                    python3 calculator.py "${params.NUMBER_ONE}" "${params.NUMBER_TWO}" "${params.OPERATION}"
+                """
+            }
         }
     }
 }
-}
-
