@@ -3,7 +3,7 @@ import sys
 # Our Inputs
 Number_one = float(sys.argv[1])
 Number_two = float(sys.argv[2])
-operation = input(sys.argv[3])
+operation = sys.argv[3]
 
 # Logic
 
