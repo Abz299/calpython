@@ -1,7 +1,7 @@
 # Our Inputs
-Number_one = float(input("Enter your first number: "))
-Number_two = float(input("Enter your second number: "))
-operation = input("Select + - * /: ")
+Number_one = float(sys.argv[1])
+Number_two = float(sys.argv[2])
+operation = input(sys.argv[3])
 
 # Logic
 
