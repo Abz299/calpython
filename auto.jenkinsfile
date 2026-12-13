@@ -11,7 +11,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh """
+                bat """
                     python3 inputs.py "${params.NUMBER_ONE}" "${params.NUMBER_TWO}" "${params.OPERATION}"
                 """
             }
