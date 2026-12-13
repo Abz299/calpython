@@ -1,18 +1,19 @@
+//P A S S S
 
 pipeline {
     agent any
 
     parameters {
-        string(name: 'NUMBER_ONE', defaultValue: '10', description: 'Enter first number')
-        string(name: 'NUMBER_TWO', defaultValue: '5', description: 'Enter second number')
-        choice(name: 'OPERATION', choices: ['+', '-', '*', '/'], description: 'Select operation')
+        string(name: 'Number_one', description: 'Enter Number One')
+        string(name: 'Number_two', description: 'Enter Number Two')
+        choice(name: 'Operation', choices: ["+", "-", "*", "/"], description: 'Select an operation + - * or /')
     }
 
     stages {
-        stage('Build') {
+        stage ('Executing Python Script') {
             steps {
                 bat """
-                    python inputs.py "${params.NUMBER_ONE}" "${params.NUMBER_TWO}" "${params.OPERATION}"
+                python inputs.py ${Number_one} ${Number_two} ${Operation} 
                 """
             }
         }
