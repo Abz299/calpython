@@ -3,15 +3,16 @@
 pipeline {
     agent any
 
-    parameters {
-        string(name: 'Number_one', description: 'Enter Number One')
-        string(name: 'Number_two', description: 'Enter Number Two')
-        choice(name: 'Operation', choices: ["+", "-", "*", "/"], description: 'Select an operation + - * or /')
-    }
-
     stages {
         stage ('Executing Python Script') {
             steps {
+
+                def lines = readFile('numbers.txt').readLines()
+
+                def Number_one = lines[0]
+                def Number_two = lines[1]
+                def Operation = lines[2]
+
                 bat """
                 python inputs.py ${Number_one} ${Number_two} ${Operation} 
                 """
